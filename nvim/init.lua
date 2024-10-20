@@ -251,6 +251,48 @@ require("lazy").setup({
 	{ "rafamadriz/friendly-snippets" },
 	-- { "ryanoasis/vim-devicons" },
 	{ "wakatime/vim-wakatime", lazy = false },
+	{
+		"kylechui/nvim-surround",
+		version = "*", -- Use for stability; omit to use `main` branch for the latest features
+		event = "VeryLazy",
+		config = function()
+			require("nvim-surround").setup({
+				-- Configuration here, or leave empty to use defaults
+			})
+		end,
+	},
+	{
+		"kdheepak/lazygit.nvim",
+		lazy = true,
+		cmd = {
+			"LazyGit",
+			"LazyGitConfig",
+			"LazyGitCurrentFile",
+			"LazyGitFilter",
+			"LazyGitFilterCurrentFile",
+		},
+		-- optional for floating window border decoration
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+		},
+		-- setting the keybinding for LazyGit with 'keys' is recommended in
+		-- order to load the plugin when the command is run for the first time
+		keys = {
+			{ "<leader>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" },
+		},
+	},
+	{
+		"lukas-reineke/indent-blankline.nvim",
+		main = "ibl",
+		opts = {
+			indent = { char = "┊" },
+			scope = { enabled = false },
+		},
+		-- cond = false,
+	},
+	{
+		"navarasu/onedark.nvim",
+	},
 	--  {
 	--    "windwp/nvim-ts-autotag",
 	-- opts = {
@@ -882,20 +924,9 @@ require("lazy").setup({
 	},
 	{
 		"windwp/nvim-ts-autotag",
-		opts = {
-			-- Defaults
-			enable_close = true, -- Auto close tags
-			enable_rename = true, -- Auto rename pairs of tags
-			enable_close_on_slash = false, -- Auto close on trailing </
-		},
-		-- Also override individual filetype configs, these take priority.
-		-- Empty by default, useful if one of the "opts" global settings
-		-- doesn't work well in a specific filetype
-		per_filetype = {
-			["html"] = {
-				enable_close = false,
-			},
-		},
+		config = function()
+			require("nvim-ts-autotag").setup()
+		end,
 	},
 	{
 		"filipdutescu/renamer.nvim",
@@ -1124,6 +1155,7 @@ require("colorizer").setup({
 require("lualine").setup()
 require("luasnip.loaders.from_vscode").lazy_load()
 -- require("nvim-web-devicons").has_loaded()
+require("ibl").setup()
 vim.cmd([[colorscheme catppuccin]])
 -- This file can be loaded by calling `lua require('plugins')` from your init.vim
 
