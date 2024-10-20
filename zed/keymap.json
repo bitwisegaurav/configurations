@@ -1,0 +1,70 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+	{
+		"context": "Workspace",
+		"bindings": {
+			// "shift shift": "file_finder::Toggle"
+		}
+	},
+	{
+		"context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
+		"bindings": {
+			"space a h": "editor::Hover",
+			"space a r": "editor::FindAllReferences",
+			"space a t": "editor::GoToTypeDefinition",
+			"space a i": "editor::GoToImplementation",
+			"space a s": "project_symbols::Toggle",
+			"space a f": "editor::Format",
+			"space c": "pane::CloseActiveItem",
+			"space v": "pane::SplitRight",
+			"space s": "pane::SplitDown",
+			"space h": [
+				"workspace::ActivatePaneInDirection",
+				"Left"
+			],
+			"space j": [
+				"workspace::ActivatePaneInDirection",
+				"Down"
+			],
+			"space k": [
+				"workspace::ActivatePaneInDirection",
+				"Up"
+			],
+			"space l": [
+				"workspace::ActivatePaneInDirection",
+				"Right"
+			],
+			"space w": "workspace::Save",
+			"space /": "pane::DeploySearch",
+			"space r s": "editor::Rename",
+			// "space f e": "project_panel::Open",
+			"space b o": "tab_switcher::Toggle",
+			"space o o": "outline::Toggle"
+		}
+	},
+	{
+		"context": "Editor",
+		"bindings": {
+			// "j k": ["workspace::SendKeystrokes", "escape"]
+		}
+	},
+	{
+		"context": "VimControl && !menu && vim_mode == normal",
+		"bindings": {
+			// "space": "vim::Leader",
+			// "space y": "",
+			"H": "menu::SelectPrev",
+			"L": "menu::SelectNext",
+			"K k": "editor::NewlineBelow",
+			"K j": "editor::NewlineAbove",
+			"K K": "editor::Newline",
+			"g d": "editor::GoToDefinitionSplit"
+		}
+	}
+]

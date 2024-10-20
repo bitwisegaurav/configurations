@@ -1,0 +1,64 @@
+[
+	{
+		"key": "alt+cmd+n",
+		"command": "workbench.action.files.newUntitledFile"
+	},
+	{
+		"key": "cmd+n",
+		"command": "-workbench.action.files.newUntitledFile"
+	},
+	{
+		"key": "cmd+n",
+		"command": "extension.advancedNewFile"
+	},
+	{
+		"key": "alt+cmd+n",
+		"command": "-extension.advancedNewFile"
+	},
+	{
+		"key": "cmd+a",
+		"command": "-extension.vim_cmd+a",
+		"when": "editorTextFocus && vim.active && vim.use<D-a> && !inDebugRepl && vim.mode != 'Insert'"
+	},
+	{
+		"key": "cmd+c",
+		"command": "-extension.vim_cmd+c",
+		"when": "editorTextFocus && vim.active && vim.overrideCopy && vim.use<D-c> && !inDebugRepl"
+	},
+	{
+		"key": "shift+cmd+l",
+		"command": "workbench.action.moveEditorRightInGroup"
+	},
+	{
+		"key": "shift+cmd+p",
+		"command": "-workbench.action.moveEditorRightInGroup"
+	},
+	{
+		"key": "cmd+h",
+		"command": "workbench.action.toggleActivityBarVisibility"
+	},
+	{
+		"key": "ctrl+alt+l",
+		"command": "cody.chat.new",
+		"when": "cody.activated"
+	},
+	{
+		"key": "ctrl+alt+l",
+		"command": "-cody.chat.new",
+		"when": "cody.activated"
+	},
+	{
+		"key": "capslock",
+		"command": "extension.vim_escape",
+		"when": "editorTextFocus && vim.active && !inDebugRepl"
+	},
+	{
+		"key": "cmd+w",
+		"command": "workbench.action.closeActiveEditor",
+		"when": "editorFocus"
+	},
+	{
+		"key": "cmd+w",
+		"command": "-workbench.action.closeActiveEditor"
+	}
+]
