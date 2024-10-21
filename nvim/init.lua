@@ -17,6 +17,10 @@ vim.opt.number = true
 --  Experiment for yourself to see if you like it!
 vim.opt.relativenumber = true
 
+vim.o.tabstop = 4 -- A TAB character looks like 4 spaces
+vim.o.softtabstop = 4 -- Number of spaces inserted instead of a TAB character
+vim.o.shiftwidth = 4 -- Number of spaces inserted when indenting
+
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.opt.mouse = "a"
 
@@ -251,6 +255,8 @@ require("lazy").setup({
 	{ "rafamadriz/friendly-snippets" },
 	-- { "ryanoasis/vim-devicons" },
 	{ "wakatime/vim-wakatime", lazy = false },
+	-- { "justinmk/vim-sneak" },
+	-- { "easymotion/vim-easymotion" },
 	{
 		"kylechui/nvim-surround",
 		version = "*", -- Use for stability; omit to use `main` branch for the latest features
@@ -292,6 +298,48 @@ require("lazy").setup({
 	},
 	{
 		"navarasu/onedark.nvim",
+	},
+	{
+		"ThePrimeagen/harpoon",
+		branch = "harpoon2",
+		opts = {
+			menu = {
+				width = vim.api.nvim_win_get_width(0) - 4,
+			},
+			settings = {
+				save_on_toggle = true,
+			},
+		},
+		keys = function()
+			local keys = {
+				{
+					"<leader>H",
+					function()
+						require("harpoon"):list():add()
+					end,
+					desc = "Harpoon File",
+				},
+				{
+					"<leader>h",
+					function()
+						local harpoon = require("harpoon")
+						harpoon.ui:toggle_quick_menu(harpoon:list())
+					end,
+					desc = "Harpoon Quick Menu",
+				},
+			}
+
+			for i = 1, 5 do
+				table.insert(keys, {
+					"<leader>" .. i,
+					function()
+						require("harpoon"):list():select(i)
+					end,
+					desc = "Harpoon to File " .. i,
+				})
+			end
+			return keys
+		end,
 	},
 	--  {
 	--    "windwp/nvim-ts-autotag",
@@ -1157,6 +1205,12 @@ require("luasnip.loaders.from_vscode").lazy_load()
 -- require("nvim-web-devicons").has_loaded()
 require("ibl").setup()
 vim.cmd([[colorscheme catppuccin]])
+-- Remap <Leader> to EasyMotion's prefix in normal mode
+-- vim.g["sneak#label"] = 1
+--
+-- -- Remap sneak to <leader>s (so you can do <leader>ss{char}, <leader>sf{char}, etc.)
+-- vim.api.nvim_set_keymap("n", "<leader>ss", "<Plug>Sneak_s", {})
+-- vim.api.nvim_set_keymap("n", "<leader>sS", "<Plug>Sneak_S", {})
 -- This file can be loaded by calling `lua require('plugins')` from your init.vim
 
 -- Only required if you have packer configured as `opt`
