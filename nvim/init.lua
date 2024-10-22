@@ -320,7 +320,7 @@ require("lazy").setup({
 					desc = "Harpoon File",
 				},
 				{
-					"<leader>h",
+					"<leader>L",
 					function()
 						local harpoon = require("harpoon")
 						harpoon.ui:toggle_quick_menu(harpoon:list())
