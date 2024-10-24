@@ -1,4 +1,4 @@
---  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
+-- /NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
@@ -105,6 +105,7 @@ vim.keymap.set("n", "<leader>vnh", function()
 	vim.opt.splitbelow = true -- Set the option
 	vim.cmd("new") -- Create a horizontal split
 end, { desc = "Opens a new window to the down [H]orizontally" })
+vim.api.nvim_set_keymap("i", "<C-c>", "<C-[>", { noremap = true, silent = true })
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
 -- is not what someone will guess without a bit more experience.
@@ -531,6 +532,26 @@ require("lazy").setup({
 
 			-- See `:help telescope.builtin`
 			local builtin = require("telescope.builtin")
+			local function telescope_create_file()
+				require("telescope.builtin").find_files({
+					prompt_title = "Create File",
+					find_command = { "fd", "--type", "d", ".", vim.fn.getcwd() },
+					attach_mappings = function(_, map)
+						local state = require("telescope.actions.state")
+						local actions = require("telescope.actions")
+						map("i", "<CR>", function(prompt_bufnr)
+							local content = state.get_selected_entry()
+							actions.close(prompt_bufnr)
+							-- vim.print('content : ' .. content.cwd .. '/' .. content.value)
+							local dir = content.value
+							local name = vim.fn.input("File Name: ")
+							vim.cmd("e " .. dir .. name)
+							vim.cmd("w ++p")
+						end)
+						return true
+					end,
+				})
+			end
 			vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
 			vim.keymap.set("n", "<leader>sk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
 			vim.keymap.set("n", "<leader>sf", builtin.find_files, { desc = "[S]earch [F]iles" })
@@ -542,6 +563,7 @@ require("lazy").setup({
 			vim.keymap.set("n", "<leader>s.", builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
 			vim.keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "[ ] Find existing buffers" })
 			vim.keymap.set("n", "<space>fb", ":Telescope file_browser path=%:p:h select_buffer=true<CR>")
+			vim.keymap.set("n", "<leader>cf", telescope_create_file, { desc = "Create File" })
 
 			-- Slightly advanced example of overriding default behavior and theme
 			vim.keymap.set("n", "<leader>/", function()
@@ -807,7 +829,7 @@ require("lazy").setup({
 		cmd = { "ConformInfo" },
 		keys = {
 			{
-				"<leader>f",
+				"<leader>ff",
 				function()
 					require("conform").format({ async = true, lsp_format = "fallback" })
 				end,
