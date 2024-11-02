@@ -552,6 +552,21 @@ require("lazy").setup({
 					end,
 				})
 			end
+			local function find_files_with_ignored_hidden()
+				require("telescope.builtin").find_files({
+					prompt_title = "Search Ignored & Hidden (except node_modules)",
+					find_command = {
+						"rg",
+						"--files",
+						"--hidden", -- include hidden files
+						"--no-ignore", -- do not respect .gitignore
+						"--glob",
+						"!.git/", -- exclude .git folder
+						"--glob",
+						"!**/node_modules/*", -- exclude node_modules folder
+					},
+				})
+			end
 			vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
 			vim.keymap.set("n", "<leader>sk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
 			vim.keymap.set("n", "<leader>sf", builtin.find_files, { desc = "[S]earch [F]iles" })
@@ -564,7 +579,12 @@ require("lazy").setup({
 			vim.keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "[ ] Find existing buffers" })
 			vim.keymap.set("n", "<space>fb", ":Telescope file_browser path=%:p:h select_buffer=true<CR>")
 			vim.keymap.set("n", "<leader>cf", telescope_create_file, { desc = "Create File" })
-
+			vim.keymap.set(
+				"n",
+				"<leader>si",
+				find_files_with_ignored_hidden,
+				{ desc = "Find Files including Hidden & Ignored except node_modules" }
+			)
 			-- Slightly advanced example of overriding default behavior and theme
 			vim.keymap.set("n", "<leader>/", function()
 				-- You can pass additional configuration to Telescope to change the theme, layout, etc.
