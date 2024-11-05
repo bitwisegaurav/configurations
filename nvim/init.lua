@@ -3,7 +3,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
-vim.g.have_nerd_font = false
+vim.g.have_nerd_font = true
 vim.opt.termguicolors = true
 -- [[ Setting options ]]
 -- See `:help vim.opt`
@@ -241,9 +241,17 @@ require("lazy").setup({
 		end,
 	},
 
+	-- {
+	-- 	"tpope/vim-surround",
+	-- 	event = "VeryLazy",
+	-- },
 	{
-		"tpope/vim-surround",
-		event = "VeryLazy",
+		"AbdelrahmanDwedar/awesome-nvim-colorschemes",
+		config = function()
+			-- Make background transparent
+			vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+			vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+		end,
 	},
 	{
 		"L3MON4D3/LuaSnip",
@@ -264,8 +272,42 @@ require("lazy").setup({
 		event = "VeryLazy",
 		config = function()
 			require("nvim-surround").setup({
-				-- Configuration here, or leave empty to use defaults
+				keymaps = {
+					insert = "<C-g>s",
+					insert_line = "<C-g>S",
+					normal = "ys",
+					normal_cur = "yss",
+					normal_line = "yS",
+					normal_cur_line = "ySS",
+					visual = "S",
+					delete = "ds",
+					change = "cs",
+				},
 			})
+		end,
+	},
+	{
+		"phaazon/hop.nvim",
+		config = function()
+			require("hop").setup({ keys = "etovxqpdygfblzhckisuran" })
+
+			-- Custom key mappings
+			local map = vim.keymap.set
+			map("n", "<leader>ec", function()
+				require("hop").hint_char1()
+			end, { desc = "[H]op to [C]haracter" })
+			map("n", "<leader>ew", function()
+				require("hop").hint_words()
+			end, { desc = "[H]op to [W]ord" })
+			map("n", "<leader>el", function()
+				require("hop").hint_lines()
+			end, { desc = "[H]op to [L]ine" })
+			map("n", "<leader>eC", function()
+				require("hop").hint_char2()
+			end, { desc = "[H]op to [C]haracter pair" })
+			map("n", "<leader>ep", function()
+				require("hop").hint_patterns()
+			end, { desc = "[H]op by [P]attern" })
 		end,
 	},
 	{
@@ -485,7 +527,12 @@ require("lazy").setup({
 				--     i = { ['<c-enter>'] = 'to_fuzzy_refine' },
 				--   },
 				-- },
-				-- pickers = {}
+				pickers = {
+					colorscheme = {
+						previewer = true,
+						enable_preview = true,
+					},
+				},
 				requires = { "nvim-lua/plenary.nvim", "nvim-web-devicons" },
 				defaults = {
 					mappings = {
@@ -542,14 +589,23 @@ require("lazy").setup({
 						map("i", "<CR>", function(prompt_bufnr)
 							local content = state.get_selected_entry()
 							actions.close(prompt_bufnr)
-							-- vim.print('content : ' .. content.cwd .. '/' .. content.value)
+
 							local dir = content.value
+							-- Show the selected directory
+							vim.print("Creating file in directory: " .. dir)
+
 							local name = vim.fn.input("File Name: ")
-							vim.cmd("e " .. dir .. name)
-							vim.cmd("w ++p")
+							if name and name ~= "" then
+								vim.cmd("e " .. dir .. "/" .. name) -- Add a slash before the file name
+								vim.cmd("w ++p") -- Write the file
+							else
+								print("Invalid file name.")
+							end
 						end)
 						return true
 					end,
+					-- Include the current working directory as an option
+					cwd = vim.fn.getcwd(), -- Use the current working directory
 				})
 			end
 			local function find_files_with_ignored_hidden()
@@ -590,7 +646,7 @@ require("lazy").setup({
 				-- You can pass additional configuration to Telescope to change the theme, layout, etc.
 				builtin.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown({
 					winblend = 10,
-					previewer = false,
+					previewer = true,
 				}))
 			end, { desc = "[/] Fuzzily search in current buffer" })
 
