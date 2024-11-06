@@ -1303,6 +1303,9 @@ require("luasnip.loaders.from_vscode").lazy_load()
 -- require("nvim-web-devicons").has_loaded()
 require("ibl").setup()
 vim.cmd([[colorscheme catppuccin]])
+vim.api.nvim_set_hl(0, "LineNrAbove", { fg = "#888888", bold = true })
+vim.api.nvim_set_hl(0, "LineNr", { fg = "#ffb493", bold = true })
+vim.api.nvim_set_hl(0, "LineNrBelow", { fg = "#888888", bold = true })
 -- Remap <Leader> to EasyMotion's prefix in normal mode
 -- vim.g["sneak#label"] = 1
 --
