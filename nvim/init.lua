@@ -211,6 +211,9 @@ require("lazy").setup({
 		},
 	},
 	{
+		"ThePrimeagen/vim-be-good",
+	},
+	{
 		"nvim-tree/nvim-web-devicons",
 		-- lazy = true,
 		-- color_icons = true,
@@ -246,9 +249,18 @@ require("lazy").setup({
 	-- 	event = "VeryLazy",
 	-- },
 	{
+		"rebelot/kanagawa.nvim",
+		config = function()
+			require("kanagawa").setup({
+				transparent = true,
+			})
+		end,
+	},
+	{
 		"AbdelrahmanDwedar/awesome-nvim-colorschemes",
 		config = function()
 			-- Make background transparent
+			transparent_background = true
 			vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 			vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 		end,
@@ -1298,11 +1310,14 @@ require("colorizer").setup({
 		-- virtualtext = "■",
 	},
 })
-require("lualine").setup()
+require("lualine").setup({})
 require("luasnip.loaders.from_vscode").lazy_load()
 -- require("nvim-web-devicons").has_loaded()
 require("ibl").setup()
-vim.cmd([[colorscheme catppuccin]])
+require("dracula").setup({
+	transparent_bg = true,
+})
+vim.cmd([[colorscheme dracula]])
 vim.api.nvim_set_hl(0, "LineNrAbove", { fg = "#888888", bold = true })
 vim.api.nvim_set_hl(0, "LineNr", { fg = "#ffb493", bold = true })
 vim.api.nvim_set_hl(0, "LineNrBelow", { fg = "#888888", bold = true })
